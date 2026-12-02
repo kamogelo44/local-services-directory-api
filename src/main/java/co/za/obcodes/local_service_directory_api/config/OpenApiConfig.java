@@ -19,19 +19,17 @@ import org.springframework.context.annotation.Configuration;
 public class OpenApiConfig {
 
     @Bean
-    public OpenAPI localServiceDirectoryOpenAPI() {
+    public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Local Services Directory API")
-                        .description("REST API for discovering local services " +
-                                "(clinics, taxi ranks, government offices, libraries, " +
-                                "police stations) in the Soweto area.")
-                        .version("1.0.0")
+                        .title("Local Service Directory API")
+                        .version("1.0")
+                        .description("API for finding local services in Soweto")
                         .contact(new Contact()
                                 .name("Obakeng Phale")
-                                .email("your.email@example.com"))
+                                .email("your-email@example.com"))
                         .license(new License()
-                                .name("MIT License")
-                                .url("https://opensource.org/licenses/MIT")));
+                                .name("Apache 2.0")
+                                .url("http://springdoc.org")));
     }
 }

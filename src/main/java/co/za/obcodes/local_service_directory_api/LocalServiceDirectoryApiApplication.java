@@ -5,9 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class LocalServiceDirectoryApiApplication {
-
-	public static void main(String[] args) {
-		SpringApplication.run(LocalServiceDirectoryApiApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(LocalServiceDirectoryApiApplication.class, args);
+    }
 }

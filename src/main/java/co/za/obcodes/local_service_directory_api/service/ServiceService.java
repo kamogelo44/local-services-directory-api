@@ -10,11 +10,10 @@ import co.za.obcodes.local_service_directory_api.model.Category;
 import co.za.obcodes.local_service_directory_api.model.Service;
 import co.za.obcodes.local_service_directory_api.repository.CategoryRepository;
 import co.za.obcodes.local_service_directory_api.repository.ServiceRepository;
+import co.za.obcodes.local_service_directory_api.specification.ServiceSpecifications;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
-import java.util.List;
-import java.util.stream.Collectors;
+import org.springframework.data.jpa.domain.Specification;
 
 /**
  *
@@ -34,16 +33,11 @@ public class ServiceService {
     }
 
     public Page<ServiceDTO> getAllServices(Long categoryId, String search, Pageable pageable) {
-        Page<Service> services;
+        Specification<Service> spec = Specification
+                .where(ServiceSpecifications.hasCategory(categoryId))
+                .and(ServiceSpecifications.nameContains(search));
 
-        if (categoryId != null) {
-            services = serviceRepository.findByCategoryId(categoryId, pageable);
-        } else if (search != null && !search.isBlank()) {
-            services = serviceRepository.findByNameContainingIgnoreCase(search, pageable);
-        } else {
-            services = serviceRepository.findAll(pageable);
-        }
-
+        Page<Service> services = serviceRepository.findAll(spec, pageable);
         return services.map(this::toDTO);
     }
 
